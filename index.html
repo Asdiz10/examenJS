@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EXAMEN JS</title>
+    <style>
+      .div1 {
+        width: 100px;
+        height: 100px;
+        border: solid 2px black;
+      }
+
+      .fondo-negro {
+        background-color: black;
+        color: white;
+      }
+
+      .fondo-rojo {
+        background-color: red;
+        color: white;
+      }
+
+      .fondo-azul {
+        background-color: blue;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>EXAMEN JS</h1>
+
+    <input id="color" type="text" />
+    <button id="btn">ENVIAR</button>
+    <div class="div1" id="caja"></div>
+
+    <script>
+      const input = document.querySelector("#color");
+      const boton = document.querySelector("#btn");
+      const divv = document.querySelector("#caja");
+
+      function obtenerColor() {
+        if (input.value === "Negro") {
+          divv.classList.add("fondo-negro");
+          divv.classList.remove("fondo-rojo");
+          divv.classList.remove("fondo-azul");
+          divv.innerHTML = "El color NEGRO";
+        } else if (input.value === "Rojo") {
+          divv.classList.add("fondo-rojo");
+          divv.classList.remove("fondo-negro");
+          divv.classList.remove("fondo-azul");
+          divv.innerHTML = "El color Rojo";
+        } else if (input.value === "Azul") divv.classList.add("fondo-azul");
+        divv.classList.remove("fondo-negro");
+        divv.classList.remove("fondo-rojo");
+        divv.innerHTML = "El color Azul";
+      }
+      boton.addEventListener("click", obtenerColor);
+    </script>
+  </body>
+</html>
