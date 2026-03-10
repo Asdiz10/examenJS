@@ -40,22 +40,30 @@
       const divv = document.querySelector("#caja");
 
       function obtenerColor() {
-        if (input.value === "Negro") {
+        if (input.value === "Rojo") {
+          divv.classList.add("fondo-rojo");
+          divv.classList.remove("fondo-azul");
+          divv.innerHTML = "El color ROJO";
+        } else if (input.value === "Azul") {
+          divv.classList.add("fondo-azul");
+          divv.classList.remove("fondo-rojo");
+          divv.innerHTML = "El color Azul";
+        } else {
           divv.classList.add("fondo-negro");
           divv.classList.remove("fondo-rojo");
           divv.classList.remove("fondo-azul");
-          divv.innerHTML = "El color NEGRO";
-        } else if (input.value === "Rojo") {
-          divv.classList.add("fondo-rojo");
-          divv.classList.remove("fondo-negro");
-          divv.classList.remove("fondo-azul");
-          divv.innerHTML = "El color Rojo";
-        } else if (input.value === "Azul") divv.classList.add("fondo-azul");
-        divv.classList.remove("fondo-negro");
-        divv.classList.remove("fondo-rojo");
-        divv.innerHTML = "El color Azul";
+          divv.innerHTML = "ningun color";
+        }
       }
       boton.addEventListener("click", obtenerColor);
+
+      let num = 0;
+
+      function moVer(e) {
+        e.key = num + 1;
+        divv.style.left = num + "px";
+      }
+      divv.addEventListener("keydown", moVer);
     </script>
   </body>
 </html>
